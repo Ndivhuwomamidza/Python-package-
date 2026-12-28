@@ -1,0 +1,18 @@
+ ndivhuwomamidza/python-package-
+│
+├── 📄 pyproject.toml              <-- Put directly in ROOT
+├── 📄 README.md                   <-- Put directly in ROOT
+├── 📄 LICENSE                     <-- Put directly in ROOT
+│
+├── 📁 .github/
+│   └── 📁 workflows/
+│       └── 📄 python-publish.yml  <-- Inside .github/workflows/
+│
+├── 📁 src/
+│   └── 📁 pycloud_core/           <-- Inside src/<your_package_name>/
+│       ├── 📄 __init__.py
+│       ├── 📄 core.py
+│       └── 📄 licensing.py
+│
+└── 📁 tests/
+    └── 📄 test_core.py            <-- Inside tests/
