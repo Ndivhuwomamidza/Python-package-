@@ -1,27 +1,75 @@
-Privacy Policy
+# pycloud-core
 
-PyPI Actions Studio · Last Updated: November 2026
+High-performance Python utilities with automated GitHub Actions PyPI releases.
 
+[![PyPI version](https://img.shields.io/pypi/v/pycloud-core.svg)](https://pypi.org/project/pycloud-core/)
+[![Subscription Tiers](https://img.shields.io/badge/Subscription-Community_%7C_Pro_%7C_Enterprise-indigo.svg)](https://pypi-actions-studio.ai/pricing)
 
-1. Overview
-PyPI Actions Studio ("we", "our", or "the app") respects your privacy. This application is a client-side developer utility designed to simulate GitHub Actions workflows, lint YAML configurations, and guide users through PyPI Trusted Publishing. We do not sell, rent, or monetize your personal data.
+---
 
-2. Information We Do NOT Collect
-The application runs entirely within your browser or Android device:
+## 💎 Subscription Tiers & Feature Matrix
 
-No Account Required: You do not need to register, create an account, or log in.
-No Credentials or Secrets Stored: We never request, capture, or store GitHub personal access tokens, PyPI API tokens, or passwords.
-No Code or Workflow Tracking: Workflow YAML edits, package metadata, and logs are processed locally in temporary browser memory.
-3. Device & Local Storage
-The app may use local browser storage (such as localStorage or Service Worker caches) strictly to save your UI preferences, offline PWA assets, and unsaved YAML drafts. This information never leaves your device.
+pycloud-core is distributed on PyPI with an open-source core foundation and tiered feature entitlements:
 
-4. Third-Party Links & Services
-The application contains links to external developer resources and platforms:
+| Feature / Capability | Community (Free) | Pro ($29/mo) | Enterprise (Custom) |
+| :--- | :---: | :---: | :---: |
+| **Core Utilities & Sync Client** | ✅ Included | ✅ Included | ✅ Included |
+| **PEP 621 Standard Metadata** | ✅ Included | ✅ Included | ✅ Included |
+| **Throughput / Rate Limit** | 60 req/min | 1,000 req/min | Unlimited |
+| **Async Batch Execution** | ❌ (Upgrade to Pro) | ✅ Included | ✅ Included |
+| **Encrypted Local Caching** | ❌ | ✅ Included | ✅ Included |
+| **Audit Trail Telemetry Export** | ❌ | ❌ | ✅ Included |
+| **Air-Gapped License Check** | ❌ | ❌ | ✅ Included |
+| **Support Level** | Community (GitHub) | Priority Email | 24/7 Dedicated SLA |
 
-PyPI (Python Package Index): Links to official PyPI publishing guidelines and project pages.
-GitHub: Links to GitHub repository management and Actions documentation.
-PayPal: Voluntary donation links to support open-source development. All transactions are securely processed directly on PayPal's platform; we never see or handle your financial details.
-5. Contact Information
-If you have any questions or concerns regarding this Privacy Policy or the application, you can reach out directly:
+👉 **Upgrade Subscription Tier or Generate License Key:** [https://pypi-actions-studio.ai/pricing](https://pypi-actions-studio.ai/pricing)
 
-Developer Email: ndivhuwoj21@gmail.com
+---
+
+## 🚀 Installation
+
+Install the open-source Community baseline from PyPI:
+```bash
+pip install pycloud-core
+```
+
+Install with subscription tier extras:
+```bash
+# Pro tier extras (cryptography & validation drivers)
+pip install "pycloud-core[pro]"
+
+# Enterprise tier extras (caching & audit connectors)
+pip install "pycloud-core[enterprise]"
+```
+
+---
+
+## 🔑 Activating Your Subscription Tier
+
+```python
+import pycloud-core
+
+# Set license key (or export PYCLOUD_LICENSE_KEY="PRO-XXXX-XXXX")
+pycloud-core.set_license_key("PYCLOUD-PRO-9481-B2C1")
+
+# Verify active tier
+print(pycloud-core.get_active_tier())  # SubscriptionTier.PRO
+```
+
+---
+
+## ⚡ Quickstart
+
+```python
+import pycloud-core
+
+client = pycloud-core.Client()
+
+# 1. Standard execution (Community / Free)
+res = client.execute("Hello world")
+print(res)
+
+# 2. Batch processing (Requires Pro or Enterprise)
+batch = client.batch_execute(["Task 1", "Task 2", "Task 3"])
+print(batch)
+```
