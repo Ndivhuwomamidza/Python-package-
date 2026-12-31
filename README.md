@@ -47,13 +47,13 @@ pip install "pycloud-core[enterprise]"
 ## 🔑 Activating Your Subscription Tier
 
 ```python
-import pycloud-core
+import pycloud_core
 
 # Set license key (or export PYCLOUD_LICENSE_KEY="PRO-XXXX-XXXX")
-pycloud-core.set_license_key("PYCLOUD-PRO-9481-B2C1")
+pycloud_core.set_license_key("PYCLOUD-PRO-9481-B2C1")
 
 # Verify active tier
-print(pycloud-core.get_active_tier())  # SubscriptionTier.PRO
+print(pycloud_core.get_active_tier())  # SubscriptionTier.PRO
 ```
 
 ---
@@ -61,15 +61,15 @@ print(pycloud-core.get_active_tier())  # SubscriptionTier.PRO
 ## ⚡ Quickstart
 
 ```python
-import pycloud-core
+import pycloud_core
 
-client = pycloud-core.Client()
+client = pycloud_core.Client()
 
 # 1. Standard execution (Community / Free)
 res = client.execute("Hello world")
 print(res)
 
 # 2. Batch processing (Requires Pro or Enterprise)
-batch = client.batch_execute(["Task 1", "Task 2", "Task 3"])
+batch = client.batch_process(["Task 1", "Task 2", "Task 3"])
 print(batch)
 ```

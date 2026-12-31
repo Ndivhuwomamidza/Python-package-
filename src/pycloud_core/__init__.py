@@ -13,7 +13,7 @@ from .licensing import (
 )
 from .core import Client
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 __all__ = [
     "__version__",
     "Client",
@@ -24,6 +24,7 @@ __all__ = [
     "has_tier",
     "require_tier",
 ]
+
 
 def hello() -> str:
     """Returns greeting with current active subscription tier."""

@@ -2,13 +2,14 @@
 pycloud-core core client implementation with tier-aware capabilities.
 """
 
-from typing import List, Dict, Any, Optional
+from typing import Any, Dict, List, Optional
+
 from .licensing import (
     SubscriptionTier,
-    SubscriptionTierError,
     get_active_tier,
     require_tier,
 )
+
 
 class Client:
     """Primary client with tier-gated operations."""
@@ -21,7 +22,7 @@ class Client:
         return get_active_tier()
 
     def execute(self, message: str) -> Dict[str, Any]:
-        """Standard execution available on ALL subscription tiers (Community, Pro, Enterprise)."""
+        """Standard execution available on all subscription tiers."""
         return {
             "status": "success",
             "tier": self.tier.name.lower(),
@@ -31,7 +32,7 @@ class Client:
     @require_tier(SubscriptionTier.PRO)
     def batch_process(self, items: List[str]) -> List[Dict[str, Any]]:
         """High-throughput batch pipeline requiring Pro or Enterprise tier."""
-        return [{"item": x, "processed": True, "tier": self.tier.name.lower()} for x in items]
+        return [{"item": item, "processed": True, "tier": self.tier.name.lower()} for item in items]
 
     @require_tier(SubscriptionTier.ENTERPRISE)
     def export_audit_log(self, target_uri: str) -> Dict[str, Any]:

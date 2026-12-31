@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pycloud-core"
-version = "1.0.0"
+version = "1.0.1"
 description = "High-performance Python utilities with automated GitHub Actions PyPI releases. [Subscription Tier: Pro / Developer]"
 readme = "README.md"
 authors = [
@@ -50,12 +50,11 @@ Pricing = "https://pypi-actions-studio.ai/pricing"
 Issues = "https://github.com/ndivhuwoj21/python-pkg-pipeline/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/pycloud-core"]
+packages = ["src/pycloud_core"]
 
 [tool.hatch.build.targets.sdist]
 include = [
   "/src",
-  "/tests",
   "README.md",
   "LICENSE",
   "pyproject.toml",
