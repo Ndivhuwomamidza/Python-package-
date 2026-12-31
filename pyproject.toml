@@ -8,7 +8,7 @@ version = "1.0.0"
 description = "High-performance Python utilities with automated GitHub Actions PyPI releases. [Subscription Tier: Pro / Developer]"
 readme = "README.md"
 authors = [
-  { name = "Ndivhuwo J.", email = "ndivhuwoj21@gmail.com" },
+  { name = "Ndivhuwo J.", email = "ndivhuwoj22@gmail.com" },
 ]
 license = { text = "Commercial Developer License" }
 requires-python = ">=3.9"
