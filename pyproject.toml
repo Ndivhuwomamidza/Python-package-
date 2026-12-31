@@ -1,18 +1,62 @@
- ndivhuwomamidza/python-package-
-│
-├── 📄 pyproject.toml              <-- Put directly in ROOT
-├── 📄 README.md                   <-- Put directly in ROOT
-├── 📄 LICENSE                     <-- Put directly in ROOT
-│
-├── 📁 .github/
-│   └── 📁 workflows/
-│       └── 📄 python-publish.yml  <-- Inside .github/workflows/
-│
-├── 📁 src/
-│   └── 📁 pycloud_core/           <-- Inside src/<your_package_name>/
-│       ├── 📄 __init__.py
-│       ├── 📄 core.py
-│       └── 📄 licensing.py
-│
-└── 📁 tests/
-    └── 📄 test_core.py            <-- Inside tests/
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pycloud-core"
+version = "1.0.0"
+description = "High-performance Python utilities with automated GitHub Actions PyPI releases. [Subscription Tier: Pro / Developer]"
+readme = "README.md"
+authors = [
+  { name = "Ndivhuwo J.", email = "ndivhuwoj21@gmail.com" },
+]
+license = { text = "Commercial Developer License" }
+requires-python = ">=3.9"
+dependencies = [
+  "pydantic>=2.0",
+  "httpx>=0.27.0",
+  "cryptography>=42.0",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Build Tools",
+  "Topic :: Software Development :: Libraries",
+]
+
+[project.optional-dependencies]
+pro = [
+  "cryptography>=42.0",
+  "pydantic>=2.0",
+]
+enterprise = [
+  "cryptography>=42.0",
+  "pydantic>=2.0",
+  "cachetools>=5.3",
+]
+all = [
+  "pycloud-core[pro,enterprise]",
+]
+
+[project.urls]
+Homepage = "https://github.com/ndivhuwoj21/python-pkg-pipeline"
+Documentation = "https://github.com/ndivhuwoj21/python-pkg-pipeline#subscription-tiers"
+Pricing = "https://pypi-actions-studio.ai/pricing"
+Issues = "https://github.com/ndivhuwoj21/python-pkg-pipeline/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pycloud-core"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src",
+  "/tests",
+  "README.md",
+  "LICENSE",
+  "pyproject.toml",
+]
