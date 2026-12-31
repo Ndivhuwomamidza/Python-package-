@@ -16,7 +16,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pycloud-core"
-version = "1.0.0"
+version = "1.0.2"
 description = "High-performance Python utilities with automated GitHub Actions PyPI releases. [Subscription Tier: Pro / Developer]"
 readme = "README.md"
 authors = [
