@@ -11,6 +11,7 @@ name: Upload Python Package
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,9 +29,10 @@ jobs:
 
       - name: Build release distributions
         run: |
-          # NOTE: put your own distribution build steps here.
-          python -m pip install build
+          python -m pip install build pytest twine
+          PYTHONPATH=src python -m pytest
           python -m build
+          python -m twine check dist/*
 
       - name: Upload distributions
         uses: actions/upload-artifact@v4
