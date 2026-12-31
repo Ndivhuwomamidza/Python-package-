@@ -92,7 +92,7 @@ from .licensing import (
 )
 from .core import Client
 
-__version__ = "1.0.0"
+__version__ = "1.0.2"
 __all__ = [
     "__version__",
     "Client",
